@@ -322,9 +322,13 @@ Simpan kedua file itu di tempat aman (bukan di repository, karena berisi data pr
 
 | Layanan | Batas yang relevan |
 |---|---|
-| Supabase Free | Database 500 MB, Storage 1 GB. Foto dikecilkan otomatis (±100–400 KB/foto), cukup untuk ribuan barang. **Project di-*pause* setelah 7 hari tanpa aktivitas.** Aktifkan lagi dari dashboard (**Restore project**); data tetap aman |
+| Supabase Free | Database 500 MB, Storage 1 GB. Foto dikecilkan otomatis (±100–400 KB/foto), cukup untuk ribuan barang. **Project di-*pause* setelah 7 hari tanpa aktivitas**, dan restore bisa gagal sehingga data hilang. Workflow **Jaga Supabase aktif** (`.github/workflows/jaga-supabase.yml`) memanggil API aplikasi tiap 2 hari agar project tidak di-*pause*; tetap buat cadangan rutin (langkah 10) |
 | Vercel Hobby | Ditujukan untuk penggunaan **non-komersial**. Bila instansi membutuhkan jaminan layanan, pertimbangkan paket berbayar |
 | Cloudflare Turnstile | Gratis tanpa batas yang relevan |
+
+> GitHub menonaktifkan workflow terjadwal bila repository tidak ada aktivitas (commit) selama 60 hari, dan
+> mengirim email pemberitahuan sebelumnya. Bila itu terjadi, buka tab **Actions → Jaga Supabase aktif →
+> Enable workflow**. Bila workflow gagal, GitHub juga mengirim email: tanda web atau database bermasalah.
 
 ---
 
