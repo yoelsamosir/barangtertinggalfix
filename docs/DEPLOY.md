@@ -13,7 +13,7 @@ plus **Cloudflare Turnstile** (captcha). Ikuti urutannya dari atas ke bawah.
 3. [Cloudflare Turnstile: captcha](#3-cloudflare-turnstile-captcha)
 4. [Vercel: menjalankan aplikasi](#4-vercel-menjalankan-aplikasi)
 5. [Sambungkan domain ke Supabase](#5-sambungkan-domain-ke-supabase)
-6. [Buat akun petugas](#6-buat-akun-petugas)
+6. [Buat akun admin pertama](#6-buat-akun-admin-pertama)
 7. [Periksa setelah deploy](#7-periksa-setelah-deploy)
 8. [Memperbarui aplikasi di kemudian hari](#8-memperbarui-aplikasi-di-kemudian-hari)
 9. [Mengelola akun petugas](#9-mengelola-akun-petugas)
@@ -204,17 +204,19 @@ Supabase → **Authentication → URL Configuration**:
 
 ---
 
-## 6. Buat akun petugas
+## 6. Buat akun admin pertama
 
-Pendaftaran publik ditutup; akun dibuat oleh pengelola.
+Pendaftaran publik ditutup. Akun pertama dibuat lewat dashboard Supabase, lalu dijadikan admin:
 
 1. Supabase → **Authentication → Users → Add user → Create new user**.
 2. Isi **email** dan **password** (min. 8 karakter, ada huruf dan angka), lalu centang **Auto Confirm User**.
-3. Profil petugas dibuat **otomatis** dan langsung **aktif**. Nama awalnya diambil dari bagian email sebelum
-   `@`. Nama bisa diganti oleh petugas sendiri di menu **Profil**, atau oleh pengelola di
-   **Table Editor → profiles → kolom `nama`**.
+3. Profil petugas dibuat **otomatis** dan langsung **aktif** dengan peran `petugas`. Nama awalnya diambil
+   dari bagian email sebelum `@`.
+4. **Table Editor → profiles** → pada baris akun itu ubah kolom `peran` menjadi `admin` (huruf kecil semua),
+   lalu simpan. Di project baru langkah ini wajib: migrasi 11 hanya menjadikan admin akun yang sudah ada
+   saat migrasi dijalankan.
 
-Ulangi untuk setiap petugas. Semua petugas setara (tidak ada peran admin di aplikasi).
+Petugas berikutnya ditambahkan oleh admin dari menu **Kelola Petugas** di aplikasi.
 
 ---
 
@@ -274,7 +276,7 @@ diinginkan, batasi variabel hanya untuk environment *Production* di Settings →
 
 | Kebutuhan | Caranya |
 |---|---|
-| Tambah petugas | Langkah 6 |
+| Tambah petugas | Admin: menu **Kelola Petugas**. Admin pertama: langkah 6 |
 | Ganti nama | Petugas sendiri: menu **Profil**. Pengelola: Table Editor → `profiles` → `nama` |
 | **Nonaktifkan** petugas (mis. pindah tugas) | Table Editor → `profiles` → `status` = `nonaktif`. Login ditolak dan sesi lama langsung tidak bisa membaca data. Riwayat pekerjaannya tetap tersimpan |
 | Aktifkan kembali | `status` = `aktif` |
