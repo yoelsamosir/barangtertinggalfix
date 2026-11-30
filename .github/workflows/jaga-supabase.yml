@@ -1,0 +1,35 @@
+# Menjaga project Supabase Free tetap aktif.
+# Supabase menjeda project setelah 7 hari tanpa aktivitas, dan restore bisa gagal
+# (data hilang). Workflow ini memanggil API publik aplikasi tiap 2 hari; API itu
+# membaca database, sehingga project selalu tercatat aktif.
+# Bila gagal, GitHub mengirim email ke pemilik repository: tanda web/database bermasalah.
+name: Jaga Supabase aktif
+
+on:
+  schedule:
+    # 08.00 WIB setiap 2 hari (cron memakai UTC).
+    - cron: "0 1 */2 * *"
+  # Tombol "Run workflow" di tab Actions untuk menjalankan manual.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Panggil API daftar barang
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL_APLIKASI: https://barangtertinggalfix.vercel.app
+    steps:
+      - name: GET /api/barang
+        run: |
+          kode=$(curl -s -o respons.json -w '%{http_code}' --retry 3 --retry-delay 20 --retry-all-errors \
+            "$URL_APLIKASI/api/barang")
+          echo "HTTP $kode"
+          head -c 300 respons.json; echo
+          if [ "$kode" != "200" ]; then
+            echo "::error::API mengembalikan HTTP $kode. Periksa status project Supabase dan log Vercel."
+            exit 1
+          fi
