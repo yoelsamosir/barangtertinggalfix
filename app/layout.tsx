@@ -17,8 +17,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Alamat mutlak untuk og:image & og:url. Tanpa APP_URL, Next.js memakai URL deploy Vercel.
+  metadataBase: process.env.APP_URL ? new URL(process.env.APP_URL) : undefined,
   title: { default: APLIKASI.nama, template: `%s · ${APLIKASI.nama}` },
   description: APLIKASI.deskripsi,
+  // Kartu pratinjau saat tautan dibagikan (WhatsApp, Facebook, X). Gambar: app/opengraph-image.tsx.
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: `${APLIKASI.nama} · ${APLIKASI.instansi}`,
+    title: APLIKASI.nama,
+    description: APLIKASI.deskripsi,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

@@ -6,12 +6,29 @@ import { InfoBarang } from "@/components/publik/info-barang";
 import { InfoSedangDiklaim } from "@/components/publik/info-sedang-diklaim";
 import { TautanKembali } from "@/components/ui/tautan-kembali";
 import { kelasTombol } from "@/components/ui/tombol";
+import { APLIKASI } from "@/lib/aplikasi";
 import { getBarangPublik } from "@/lib/queries/publik";
 import { ROUTES } from "@/lib/routes";
 
 export async function generateMetadata({ params }: PageProps<"/barang/[id]">): Promise<Metadata> {
   const barang = await getBarangPublik((await params).id);
-  return { title: barang?.nama_barang ?? "Barang tidak ditemukan" };
+  if (!barang) return { title: "Barang tidak ditemukan" };
+
+  // Kartu pratinjau memakai foto barang bila ada; tanpa foto tetap gambar umum (app/opengraph-image.tsx).
+  const deskripsi = `Ditemukan di ${barang.lokasi_ditemukan}. Bila ini milik Anda, ajukan klaim lewat tautan ini.`;
+  return {
+    title: barang.nama_barang,
+    description: deskripsi,
+    openGraph: {
+      type: "website",
+      locale: "id_ID",
+      siteName: `${APLIKASI.nama} · ${APLIKASI.instansi}`,
+      title: barang.nama_barang,
+      description: deskripsi,
+      url: ROUTES.barangPublik(barang.id),
+      ...(barang.foto_url && { images: [{ url: barang.foto_url, alt: barang.nama_barang }] }),
+    },
+  };
 }
 
 export default async function DetailBarangPublik({ params }: PageProps<"/barang/[id]">) {
