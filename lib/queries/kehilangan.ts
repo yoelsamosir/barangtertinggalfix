@@ -3,6 +3,7 @@ import { pastikanPetugas } from "@/lib/auth";
 import { gagalMemuat, isIdTidakValid } from "@/lib/errors";
 import { infoHalaman, rentangHalaman } from "@/lib/pagination";
 import { filterCari } from "@/lib/supabase/filter";
+import { urlSementaraFotoKehilangan } from "@/lib/storage/foto-kehilangan";
 import { createClient } from "@/lib/supabase/server";
 import type { FilterLaporanKehilangan } from "@/lib/validation/kehilangan";
 
@@ -47,7 +48,9 @@ export async function getLaporanKehilangan(id: string) {
     if (isIdTidakValid(error)) return null;
     gagalMemuat("detail laporan kehilangan", error);
   }
-  return data;
+  if (!data) return null;
+
+  return { ...data, foto_url: await urlSementaraFotoKehilangan(supabase, data.foto_path) };
 }
 
 /** Jumlah laporan yang barangnya masih dicari (angka di menu petugas). */

@@ -95,6 +95,8 @@ Laporan barang tertinggal untuk barang yang belum ada di daftar temuan.
 ```
 Balasan: `{ "data": { "nomor_laporan": "LHL-2026-001" } }`.
 
+Foto barang (opsional, maks 4 MB, JPG/PNG/WEBP): kirim sebagai `multipart/form-data` dengan field yang sama ditambah file `foto`. Foto disimpan di bucket privat `foto-kehilangan` dan hanya bisa dilihat petugas (`foto_url` sementara di detail laporan).
+
 ---
 
 ## Auth
@@ -152,7 +154,7 @@ Aturan alur (dijaga database):
 | Method | Path | Keterangan |
 |---|---|---|
 | `GET` | `/api/petugas/kehilangan?status=&cari=&halaman=` | `status`: `dicari|ditemukan|ditutup`. `cari`: nomor laporan / pelapor / barang / lokasi |
-| `GET` | `/api/petugas/kehilangan/:id` | Detail laporan + nama petugas yang terakhir menangani |
+| `GET` | `/api/petugas/kehilangan/:id` | Detail laporan + nama petugas yang terakhir menangani + `foto_url` (signed URL 5 menit, `null` bila tanpa foto) |
 | `PATCH` | `/api/petugas/kehilangan/:id` | `{ "status": "dicari" \| "ditemukan" \| "ditutup", "catatan" }` |
 
 ### Pengembalian

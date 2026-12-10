@@ -1,5 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import { Field, Input, Select, Textarea } from "@/components/form/field";
+import { InputFoto } from "@/components/form/input-foto";
 import { FormHasil } from "@/components/form/form-hasil";
 import { PesanForm } from "@/components/form/pesan-form";
 import { TombolKirim } from "@/components/form/tombol-kirim";
@@ -79,6 +80,13 @@ export function FormKehilangan() {
               petunjuk="Merek, ukuran, isi, tanda khusus, goresan, gantungan, dll. Semakin rinci semakin mudah dicocokkan."
             >
               <Textarea maxLength={1000} rows={5} required />
+            </Field>
+            <Field
+              name="foto"
+              label="Foto barang"
+              petunjuk="Opsional. Punya foto barang ini di galeri HP? Lampirkan agar petugas lebih mudah mencocokkan. Foto hanya dilihat petugas. JPG, PNG, atau WEBP."
+            >
+              <InputFoto />
             </Field>
             <Field name="keterangan" label="Keterangan tambahan">
               <Textarea maxLength={1000} rows={3} />

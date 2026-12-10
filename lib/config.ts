@@ -7,6 +7,7 @@ export const PAGE_SIZE = 20;
 export const BUCKET = {
   fotoBarang: "foto-barang",
   buktiSerahTerima: "bukti-serah-terima",
+  fotoKehilangan: "foto-kehilangan",
 } as const;
 
 /**
