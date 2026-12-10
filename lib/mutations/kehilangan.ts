@@ -13,7 +13,7 @@ import type { AjukanLaporanKehilanganInput, PerbaruiLaporanKehilanganInput } fro
  */
 export async function buatLaporanKehilangan(
   admin: Supabase,
-  input: AjukanLaporanKehilanganInput,
+  input: AjukanLaporanKehilanganInput & { foto_path: string | null },
 ): Promise<Hasil<string>> {
   const { data, error } = await admin.rpc("ajukan_laporan_kehilangan", {
     p_nama_pelapor: input.nama_pelapor,
@@ -25,6 +25,7 @@ export async function buatLaporanKehilangan(
     p_lokasi_kehilangan: input.lokasi_kehilangan,
     p_ciri_barang: input.ciri_barang,
     p_keterangan: input.keterangan ?? undefined,
+    p_foto_path: input.foto_path ?? undefined,
   });
 
   if (error) return gagalDb(error, "Gagal mengirim laporan kehilangan.");

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { ImageOff, LockKeyhole } from "lucide-react";
 import { BadgeStatusKehilangan } from "@/components/petugas/kehilangan/badge-status-kehilangan";
 import { DataPelapor } from "@/components/petugas/kehilangan/data-pelapor";
 import { FormStatusKehilangan } from "@/components/petugas/kehilangan/form-status-kehilangan";
@@ -39,6 +40,28 @@ export default async function DetailLaporanKehilangan({
             <h2 id="judul-barang" className="font-semibold">
               Barang yang tertinggal
             </h2>
+            {laporan.foto_path && (
+              <figure className="mt-4 space-y-2">
+                {laporan.foto_url ? (
+                  <a href={laporan.foto_url} target="_blank" rel="noopener noreferrer" className="block max-w-sm">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- tautan sementara dari bucket privat */}
+                    <img
+                      src={laporan.foto_url}
+                      alt={`Foto ${laporan.nama_barang} dari pelapor`}
+                      className="aspect-[4/3] w-full rounded-lg border border-garis bg-latar object-cover"
+                    />
+                  </a>
+                ) : (
+                  <div className="flex aspect-[4/3] w-full max-w-sm flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-garis bg-latar text-sm text-muted">
+                    <ImageOff aria-hidden className="size-8" /> Foto tidak dapat dimuat
+                  </div>
+                )}
+                <figcaption className="flex gap-1.5 text-xs text-muted">
+                  <LockKeyhole aria-hidden className="size-4 shrink-0" />
+                  Foto dari pelapor, privat untuk petugas. Klik untuk memperbesar. Tautan berlaku 5 menit.
+                </figcaption>
+              </figure>
+            )}
             <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
               <Data label="Nama barang">{laporan.nama_barang}</Data>
               <Data label="Kategori">{KATEGORI_LABEL[laporan.kategori]}</Data>

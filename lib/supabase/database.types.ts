@@ -169,6 +169,7 @@ export type Database = {
           created_at: string
           ditangani_oleh: string | null
           ditangani_pada: string | null
+          foto_path: string | null
           id: string
           kategori: Database["public"]["Enums"]["item_kategori"]
           keterangan: string | null
@@ -188,6 +189,7 @@ export type Database = {
           created_at?: string
           ditangani_oleh?: string | null
           ditangani_pada?: string | null
+          foto_path?: string | null
           id?: string
           kategori: Database["public"]["Enums"]["item_kategori"]
           keterangan?: string | null
@@ -207,6 +209,7 @@ export type Database = {
           created_at?: string
           ditangani_oleh?: string | null
           ditangani_pada?: string | null
+          foto_path?: string | null
           id?: string
           kategori?: Database["public"]["Enums"]["item_kategori"]
           keterangan?: string | null
@@ -368,6 +371,7 @@ export type Database = {
       ajukan_laporan_kehilangan: {
         Args: {
           p_ciri_barang: string
+          p_foto_path?: string
           p_kategori: Database["public"]["Enums"]["item_kategori"]
           p_keterangan?: string
           p_lokasi_kehilangan: string
