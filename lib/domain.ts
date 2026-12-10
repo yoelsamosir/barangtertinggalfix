@@ -7,6 +7,7 @@ type Enums = Database["public"]["Enums"];
 export type ItemKategori = Enums["item_kategori"];
 export type ItemStatus = Enums["item_status"];
 export type ClaimStatus = Enums["claim_status"];
+export type LostReportStatus = Enums["lost_report_status"];
 export type StatusPublik = "tersedia" | "dalam_proses_klaim";
 
 export const KATEGORI_LABEL: Record<ItemKategori, string> = {
@@ -33,6 +34,13 @@ export const CLAIM_STATUS_LABEL: Record<ClaimStatus, string> = {
   selesai: "Selesai",
 };
 
+/** Status laporan kehilangan dari pengunjung (migrasi 13). */
+export const LOST_REPORT_STATUS_LABEL: Record<LostReportStatus, string> = {
+  dicari: "Masih dicari",
+  ditemukan: "Ditemukan",
+  ditutup: "Ditutup",
+};
+
 export const STATUS_PUBLIK_LABEL: Record<StatusPublik, string> = {
   tersedia: "Tersimpan",
   dalam_proses_klaim: "Dalam proses klaim",
@@ -57,11 +65,13 @@ export const PERAN = kunci<PeranPetugas>(PERAN_LABEL);
 export const STATUS_AKUN = kunci<StatusAkun>(STATUS_AKUN_LABEL);
 export const ITEM_STATUS = kunci(ITEM_STATUS_LABEL);
 export const CLAIM_STATUS = kunci(CLAIM_STATUS_LABEL);
+export const LOST_REPORT_STATUS = kunci(LOST_REPORT_STATUS_LABEL);
 
 /** Pasangan nilai–label siap pakai untuk <select>, chip filter, dll. */
 export const OPSI_KATEGORI = opsi(KATEGORI_LABEL);
 export const OPSI_ITEM_STATUS = opsi(ITEM_STATUS_LABEL);
 export const OPSI_CLAIM_STATUS = opsi(CLAIM_STATUS_LABEL);
+export const OPSI_LOST_REPORT_STATUS = opsi(LOST_REPORT_STATUS_LABEL);
 export const OPSI_PERAN = opsi<PeranPetugas>(PERAN_LABEL);
 
 function kunci<K extends string>(obj: Record<K, string>) {

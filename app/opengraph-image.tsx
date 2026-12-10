@@ -50,7 +50,7 @@ export default async function Image() {
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -2 }}>{APLIKASI.nama}</div>
         <div style={{ fontSize: 36, color: WARNA.muted, maxWidth: 940, lineHeight: 1.3 }}>
-          Kehilangan barang saat berkunjung ke perpustakaan? Cari barang Anda di sini, lalu ajukan klaim.
+          Barang tertinggal di perpustakaan? Cari di daftar barang temuan, atau laporkan barang Anda.
         </div>
       </div>
 

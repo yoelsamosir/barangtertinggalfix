@@ -21,7 +21,7 @@ export default async function Dashboard() {
           </Link>
         }
       >
-        Ringkasan barang tertinggal dan klaim saat ini.
+        Ringkasan barang temuan dan klaim saat ini.
       </KepalaHalaman>
 
       <div className="space-y-6">
