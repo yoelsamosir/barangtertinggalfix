@@ -3,6 +3,7 @@ export const ROUTES = {
   beranda: "/",
   barangPublik: (id: string) => `/barang/${id}`,
   klaimPublik: (itemId: string) => `/klaim/${itemId}`,
+  laporKehilangan: "/lapor-barang-tertinggal",
   login: "/login",
 
   dashboard: "/dashboard",
@@ -15,6 +16,8 @@ export const ROUTES = {
   serahTerima: (claimId: string) => `/dashboard/klaim/${claimId}/serah-terima`,
   pengembalian: "/dashboard/pengembalian",
   pengembalianDetail: (id: string) => `/dashboard/pengembalian/${id}`,
+  kehilangan: "/dashboard/kehilangan",
+  kehilanganDetail: (id: string) => `/dashboard/kehilangan/${id}`,
   laporan: "/dashboard/laporan",
   profil: "/dashboard/profil",
   kelolaPetugas: "/dashboard/petugas",

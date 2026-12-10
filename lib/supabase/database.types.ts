@@ -162,6 +162,74 @@ export type Database = {
           },
         ]
       }
+      lost_reports: {
+        Row: {
+          catatan_petugas: string | null
+          ciri_barang: string
+          created_at: string
+          ditangani_oleh: string | null
+          ditangani_pada: string | null
+          id: string
+          kategori: Database["public"]["Enums"]["item_kategori"]
+          keterangan: string | null
+          lokasi_kehilangan: string
+          nama_barang: string
+          nama_pelapor: string
+          no_hp: string
+          nomor_laporan: string
+          status: Database["public"]["Enums"]["lost_report_status"]
+          updated_at: string
+          waktu_kehilangan: string
+          warna: string | null
+        }
+        Insert: {
+          catatan_petugas?: string | null
+          ciri_barang: string
+          created_at?: string
+          ditangani_oleh?: string | null
+          ditangani_pada?: string | null
+          id?: string
+          kategori: Database["public"]["Enums"]["item_kategori"]
+          keterangan?: string | null
+          lokasi_kehilangan: string
+          nama_barang: string
+          nama_pelapor: string
+          no_hp: string
+          nomor_laporan?: string
+          status?: Database["public"]["Enums"]["lost_report_status"]
+          updated_at?: string
+          waktu_kehilangan: string
+          warna?: string | null
+        }
+        Update: {
+          catatan_petugas?: string | null
+          ciri_barang?: string
+          created_at?: string
+          ditangani_oleh?: string | null
+          ditangani_pada?: string | null
+          id?: string
+          kategori?: Database["public"]["Enums"]["item_kategori"]
+          keterangan?: string | null
+          lokasi_kehilangan?: string
+          nama_barang?: string
+          nama_pelapor?: string
+          no_hp?: string
+          nomor_laporan?: string
+          status?: Database["public"]["Enums"]["lost_report_status"]
+          updated_at?: string
+          waktu_kehilangan?: string
+          warna?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lost_reports_ditangani_oleh_fkey"
+            columns: ["ditangani_oleh"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       nomor_urut: {
         Row: {
           prefix: string
@@ -297,6 +365,20 @@ export type Database = {
         }
         Returns: string
       }
+      ajukan_laporan_kehilangan: {
+        Args: {
+          p_ciri_barang: string
+          p_kategori: Database["public"]["Enums"]["item_kategori"]
+          p_keterangan?: string
+          p_lokasi_kehilangan: string
+          p_nama_barang: string
+          p_nama_pelapor: string
+          p_no_hp: string
+          p_waktu_kehilangan: string
+          p_warna?: string
+        }
+        Returns: string
+      }
       atur_peran_petugas: {
         Args: { p_id: string; p_peran: string }
         Returns: undefined
@@ -405,6 +487,14 @@ export type Database = {
           klaim_menunggu: number
         }[]
       }
+      perbarui_laporan_kehilangan: {
+        Args: {
+          p_catatan?: string
+          p_id: string
+          p_status: Database["public"]["Enums"]["lost_report_status"]
+        }
+        Returns: undefined
+      }
       ubah_status_petugas: {
         Args: { p_id: string; p_status: string }
         Returns: undefined
@@ -426,6 +516,7 @@ export type Database = {
         | "aksesoris"
         | "lainnya"
       item_status: "tersimpan" | "diklaim" | "dikembalikan"
+      lost_report_status: "dicari" | "ditemukan" | "ditutup"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -568,6 +659,7 @@ export const Constants = {
         "lainnya",
       ],
       item_status: ["tersimpan", "diklaim", "dikembalikan"],
+      lost_report_status: ["dicari", "ditemukan", "ditutup"],
     },
   },
 } as const

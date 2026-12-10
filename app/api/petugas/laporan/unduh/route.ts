@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
     return new Response(csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="laporan-barang-tertinggal-${tahun}.csv"`,
+        "Content-Disposition": `attachment; filename="laporan-lost-and-found-${tahun}.csv"`,
         "Cache-Control": "private, no-store",
       },
     });

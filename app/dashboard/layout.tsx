@@ -5,6 +5,7 @@ import { NotifKlaim } from "@/components/dashboard/notif-klaim";
 import { Sidebar } from "@/components/dashboard/sidebar";
 import { APLIKASI } from "@/lib/aplikasi";
 import { requirePetugas } from "@/lib/auth";
+import { jumlahLaporanDicari } from "@/lib/queries/kehilangan";
 import { jumlahKlaimMenunggu } from "@/lib/queries/klaim";
 import { ROUTES } from "@/lib/routes";
 
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
  */
 export default async function LayoutDashboard({ children }: LayoutProps<"/dashboard">) {
   const petugas = await requirePetugas();
-  const klaimMenunggu = await jumlahKlaimMenunggu();
-  const lencana = { [ROUTES.klaim]: klaimMenunggu };
+  const [klaimMenunggu, laporanDicari] = await Promise.all([jumlahKlaimMenunggu(), jumlahLaporanDicari()]);
+  const lencana = { [ROUTES.klaim]: klaimMenunggu, [ROUTES.kehilangan]: laporanDicari };
 
   return (
     <div className="flex flex-1">

@@ -1,9 +1,10 @@
 /** Identitas aplikasi & instansi yang tampil di UI. */
 
 export const APLIKASI = {
-  nama: "Barang Tertinggal",
+  nama: "Lost and Found",
   instansi: "Balai Perpustakaan DPAD DIY",
-  deskripsi: "Sistem informasi barang tertinggal Balai Perpustakaan Dinas Perpustakaan dan Arsip Daerah DIY.",
+  deskripsi:
+    "Layanan Lost and Found (barang hilang & temuan) Balai Perpustakaan Dinas Perpustakaan dan Arsip Daerah DIY.",
 } as const;
 
 /**

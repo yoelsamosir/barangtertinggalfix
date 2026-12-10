@@ -1,6 +1,6 @@
 # Panduan Deploy — Supabase + Vercel
 
-Panduan memasang aplikasi Barang Tertinggal Balai Perpustakaan DPAD DIY ke internet dengan layanan
+Panduan memasang aplikasi Lost and Found Balai Perpustakaan DPAD DIY ke internet dengan layanan
 gratis: **Supabase Free** (database, login, penyimpanan foto) dan **Vercel Hobby** (menjalankan aplikasi),
 plus **Cloudflare Turnstile** (captcha). Ikuti urutannya dari atas ke bawah.
 

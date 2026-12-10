@@ -1,4 +1,4 @@
-# REST API — Sistem Informasi Barang Tertinggal
+# REST API — Lost and Found
 
 Base URL lokal: `http://localhost:3000`
 
@@ -35,9 +35,11 @@ Semua endpoint membalas JSON dengan bentuk yang sama:
 | Aksi | Batas |
 |---|---|
 | Ajukan klaim | 5 / jam per IP |
+| Lapor barang tertinggal | 5 / jam per IP |
 | Login | 20 / 15 menit per IP, **dan** 5 password salah / 15 menit per email (dihitung setelah captcha lolos, agar akun tidak bisa dikunci orang tanpa captcha) |
 | Cek password lama (ganti password) | 5 / 15 menit per akun (dijaga database) |
 | Klaim menunggu per nomor HP | maks 3 (dijaga database) |
+| Laporan barang tertinggal `dicari` per nomor HP | maks 3 (dijaga database) |
 
 ---
 
@@ -74,6 +76,24 @@ Detail publik satu barang. 404 bila tidak ada / sudah dikembalikan.
 ```
 Balasan: `{ "data": { "nomor_klaim": "CLM-2026-001" } }`.
 Nomor HP boleh `+62…`/`62…`/`08…` — disimpan sebagai `08…`.
+
+### `POST /api/kehilangan` → 201
+Laporan barang tertinggal untuk barang yang belum ada di daftar temuan.
+```json
+{
+  "nama_pelapor": "Budi Santoso",
+  "no_hp": "081234567890",
+  "nama_barang": "Payung lipat",
+  "kategori": "lainnya",
+  "warna": "opsional",
+  "waktu_kehilangan": "2026-09-20",
+  "lokasi_kehilangan": "Kantin",
+  "ciri_barang": "Payung biru, gagang patah sedikit",
+  "keterangan": "opsional",
+  "captcha_token": "<token Turnstile>"
+}
+```
+Balasan: `{ "data": { "nomor_laporan": "LHL-2026-001" } }`.
 
 ---
 
@@ -128,6 +148,13 @@ Aturan alur (dijaga database):
 - Tolak: dari `menunggu`, atau membatalkan `disetujui` (barang kembali `tersimpan`).
 - Serah terima: hanya klaim `disetujui` → klaim `selesai`, barang `dikembalikan`, klaim lain yang menunggu ditolak otomatis.
 
+### Laporan barang tertinggal
+| Method | Path | Keterangan |
+|---|---|---|
+| `GET` | `/api/petugas/kehilangan?status=&cari=&halaman=` | `status`: `dicari|ditemukan|ditutup`. `cari`: nomor laporan / pelapor / barang / lokasi |
+| `GET` | `/api/petugas/kehilangan/:id` | Detail laporan + nama petugas yang terakhir menangani |
+| `PATCH` | `/api/petugas/kehilangan/:id` | `{ "status": "dicari" \| "ditemukan" \| "ditutup", "catatan" }` |
+
 ### Pengembalian
 | Method | Path | Keterangan |
 |---|---|---|
@@ -168,6 +195,7 @@ Nama field sama dengan body API; token Turnstile dari widget (`cf-turnstile-resp
 | `tambahBarang`, `ubahBarang`, `hapusBarang` | `lib/actions/barang.ts` |
 | `ajukanKlaim`, `verifikasiKlaim` | `lib/actions/klaim.ts` |
 | `serahTerima` | `lib/actions/pengembalian.ts` |
+| `ajukanLaporanKehilangan`, `perbaruiLaporanKehilangan` | `lib/actions/kehilangan.ts` |
 | `tambahPetugas`, `ubahStatusPetugas`, `aturPeranPetugas`, `resetPasswordPetugas` | `lib/actions/petugas.ts` |
 
 ## Menguji

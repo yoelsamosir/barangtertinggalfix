@@ -1,4 +1,4 @@
-import { LogIn } from "lucide-react";
+import { FilePlus2, LogIn } from "lucide-react";
 import Link from "next/link";
 import { kelasTombol } from "@/components/ui/tombol";
 import { APLIKASI } from "@/lib/aplikasi";
@@ -16,10 +16,18 @@ export function HeaderPublik() {
             <span className="block text-xs text-muted">{APLIKASI.instansi}</span>
           </span>
         </Link>
-        <Link href={ROUTES.login} className={kelasTombol("kedua", "shrink-0")}>
-          <LogIn aria-hidden className="size-4" />
-          Masuk petugas
-        </Link>
+        <nav aria-label="Menu utama" className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <Link href={ROUTES.laporKehilangan} className={kelasTombol("polos", "px-3")}>
+            <FilePlus2 aria-hidden className="size-4" />
+            <span className="hidden lg:inline">Lapor barang tertinggal</span>
+            <span className="lg:hidden">Lapor</span>
+          </Link>
+          <Link href={ROUTES.login} className={kelasTombol("kedua", "px-3")}>
+            <LogIn aria-hidden className="size-4" />
+            <span className="hidden sm:inline">Masuk petugas</span>
+            <span className="sm:hidden">Petugas</span>
+          </Link>
+        </nav>
       </div>
     </header>
   );

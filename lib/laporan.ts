@@ -50,7 +50,7 @@ export function barisCsvLaporan(
 ): SelCsv[][] {
   const persen = persenDikembalikan(ringkasan);
   return [
-    ["Laporan Barang Tertinggal", keterangan.instansi],
+    ["Laporan Lost and Found", keterangan.instansi],
     ["Periode ditemukan", keterangan.periode],
     ["Kategori", keterangan.kategori],
     ["Lokasi", keterangan.lokasi],

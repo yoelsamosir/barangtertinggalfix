@@ -18,6 +18,12 @@ export const ATURAN = {
     jendelaDetik: 60 * 60,
     pesan: "Terlalu banyak pengajuan klaim. Silakan coba lagi dalam 1 jam.",
   },
+  laporanKehilanganPerIp: {
+    nama: "kehilangan:ip",
+    maks: 5,
+    jendelaDetik: 60 * 60,
+    pesan: "Terlalu banyak laporan barang tertinggal. Silakan coba lagi dalam 1 jam.",
+  },
   loginPerIp: {
     nama: "login:ip",
     maks: 20,

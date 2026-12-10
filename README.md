@@ -1,4 +1,4 @@
-# Sistem Informasi Barang Tertinggal — Balai Perpustakaan DPAD DIY
+# Lost and Found — Balai Perpustakaan DPAD DIY
 
 Next.js 16 (App Router, TypeScript, Tailwind) + Supabase (Postgres, Auth, Storage).
 Dokumentasi endpoint: [docs/API.md](docs/API.md).
@@ -39,6 +39,7 @@ supabase/migrations/
   10_batas_no_hp       nomor HP klaim maksimal 13 digit
   11_peran_admin       peran petugas/admin, is_admin, daftar/ubah status/atur peran petugas (khusus admin)
   12_hak_tabel         hak tabel eksplisit (project Supabase baru tidak memberi hak bawaan)
+  13_laporan_kehilangan laporan barang tertinggal dari pengunjung (lost_reports)
 supabase/seed.sql     data contoh (lokal saja)
 supabase/tests/       tes pgTAP (40 tes alur + keamanan)
 
